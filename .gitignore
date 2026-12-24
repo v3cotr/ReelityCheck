@@ -1,0 +1,40 @@
+# Personal Instagram exports and data files (NEVER commit these!)
+*.zip
+*.tar
+*.gz
+*.7z
+*.csv
+
+instagram-*/
+your_instagram_activity/
+ads_information/
+logged_information/
+personal_information/
+data/
+exports/
+personal/
+my-data/
+
+# Specific Instagram export JSON filenames
+liked_posts*.json
+liked_comments*.json
+post_comments*.json
+reels_comments*.json
+saved_posts*.json
+saved_collections*.json
+posts_viewed*.json
+videos_watched*.json
+reels_watched*.json
+
+# Generated receipts or local screenshots of personal data
+reelitycheck-receipt*.png
+reelitycheck-screentime*.csv
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+node_modules/
+*.log

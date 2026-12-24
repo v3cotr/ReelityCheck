@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ReelityCheck — Your Private Instagram Habit Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div id="brandHome" class="brand brand-clickable" role="button" tabindex="0" aria-label="ReelityCheck Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">ReelityCheck</h1>
+          <span class="brand-sub">Private Habit Check</span>
+        </div>
+        <span class="privacy-pill" title="Everything runs locally in your browser. Zero uploads or tracking.">
+          <span class="pulse-dot"></span>Local Only
+        </span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnLoadNew" class="btn btn-sm hidden" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Load ZIP
+        </button>
+        <button id="btnGuide" class="btn btn-sm btn-ghost" type="button">How to get data</button>
+        <button id="btnReceipt" class="btn btn-sm btn-primary hidden" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+          Share receipt
+        </button>
+        <button id="btnCustomize" class="btn btn-sm" type="button" aria-label="Customize theme and cards">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          Customize
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hidden file inputs -->
+    <input id="zipInput" type="file" accept=".zip,.json" multiple class="hidden" />
+    <input id="csvInput" type="file" accept=".csv,text/csv" class="hidden" />
+
+    <!-- FIRST-VISIT ONBOARDING -->
+    <section id="onboardingSection" class="onboarding">
+      <div class="card hero-card">
+        <div class="hero-eyebrow">100% Client-Side · Zero Logins · Zero Uploads</div>
+        <h2>Face your real Instagram<br /><span class="gradient-text">scrolling habits.</span></h2>
+        <p class="hero-lead">
+          Drop your official Instagram JSON export ZIP to uncover hours scrolled, peak scroll hours,
+          streaks, likes, and a privacy-safe receipt — all computed right inside your browser.
+        </p>
+
+        <div class="trust-pills">
+          <span class="trust-pill">No Instagram password</span>
+          <span class="trust-pill">Works offline</span>
+          <span class="trust-pill">No usernames on receipt</span>
+        </div>
+
+        <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop Instagram ZIP file here or click to browse">
+          <div class="dropzone-icon-wrap" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="dropzone-title">Drag &amp; drop your Instagram export ZIP</p>
+          <p class="dropzone-hint">Or tap to pick a <code>.zip</code> or <code>.json</code> file · Nothing leaves your device</p>
+        </div>
+
+        <div class="hero-actions">
+          <button id="btnTryDemo" class="btn btn-primary btn-lg" type="button">
+            Try demo data
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <button id="btnOpenScreenTimeOnly" class="btn btn-lg" type="button">Start with Screen Time only</button>
+        </div>
+      </div>
+
+      <div class="card guide-card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">How to get your Instagram export (JSON format)</h3>
+            <p class="card-subtitle">Takes about 2 minutes to request. Meta usually emails your download link within minutes to a few hours.</p>
+          </div>
+        </div>
+        <div class="guide-steps">
+          <div class="guide-step">
+            <span class="guide-num">1</span>
+            <h4>Open Meta Account</h4>
+            <p>In Instagram, go to <strong>Settings</strong> → <strong>Meta Account</strong> → <strong>Info and permissions</strong> → <strong>Select data</strong>.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">2</span>
+            <h4>Export your information</h4>
+            <p>Tap <strong>Export your information</strong> (or <em>Download your information</em>) → <strong>Download to device</strong> and pick your Instagram account.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">3</span>
+            <h4>Choose JSON format</h4>
+            <p>Under <strong>Format</strong>, pick <strong>JSON</strong> (not HTML). Pick your date range and submit.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">4</span>
+            <h4>Drop the ZIP here</h4>
+            <p>Download the <code>.zip</code> from Meta's email and drop it right here. No unzipping needed!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <section id="dashboardSection" class="hidden">
+      <div class="status-bar">
+        <div class="coverage-badge">
+          <span id="datasetSourceTag" class="source-tag">Demo</span>
+          <span>Data covers: <strong id="coverageRangeText">No data</strong></span>
+        </div>
+        <div class="status-actions">
+          <button id="btnDropAnother" class="btn btn-sm" type="button">Upload ZIP</button>
+          <button id="btnClearSession" class="btn btn-sm btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div id="importDiagnosticBanner" class="diagnostic-banner hidden" role="alert"></div>
+
+      <!-- Period selector -->
+      <div class="period-bar">
+        <div class="period-pills" role="tablist" aria-label="Time period">
+          <button class="period-pill" data-period="day" type="button">Day</button>
+          <button class="period-pill" data-period="week" type="button">Week</button>
+          <button class="period-pill active" data-period="month" type="button">Month</button>
+          <button class="period-pill" data-period="year" type="button">Year</button>
+          <button class="period-pill" data-period="all" type="button">All</button>
+          <button class="period-pill" data-period="custom" type="button">Custom</button>
+        </div>
+
+        <div id="customRangeControls" class="custom-range hidden">
+          <label>From <input id="customStart" type="date" /></label>
+          <label>To <input id="customEnd" type="date" /></label>
+        </div>
+
+        <div class="active-range-pill" id="activeRangeLabel"></div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- HERO HOURS SCROLLED CARD -->
+        <article id="cardHours" class="card hero-hours-card">
+          <div class="card-header">
+            <div>
+              <div class="eyebrow-row">
+                <span class="micro-label">SCREEN TIME &amp; SCROLLING</span>
+                <span id="habitVerdictPill" class="verdict-pill hidden"></span>
+              </div>
+              <h2 class="card-title" style="font-size:18px; margin-top:2px;">Hours Scrolled</h2>
+            </div>
+            <span id="hoursSourceBadge" class="badge badge-neutral">No data</span>
+          </div>
+
+          <div class="hours-hero-layout">
+            <div class="hours-main-col">
+              <div id="hoursBigValue" class="hours-big no-data">No data</div>
+              <p class="card-subtitle" id="hoursSubtitle" style="margin-top:6px;">
+                Uses your Screen Time when entered, otherwise estimated from view timestamps.
+              </p>
+
+              <div class="hours-substats">
+                <div class="substat-box">
+                  <span class="substat-label">Daily Avg</span>
+                  <span id="hoursAvgValue" class="substat-val">No data</span>
+                </div>
+                <div class="substat-box">
+                  <span class="substat-label">Daily Goal</span>
+                  <span id="hoursGoalValue" class="substat-val">1.0h/day</span>
+                </div>
+                <div class="substat-box">
+                  <span class="substat-label">Over Goal</span>
+                  <span id="hoursOverGoalValue" class="substat-val">No data</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Animated Goal Progress Ring -->
+            <div class="goal-ring-box" aria-label="Daily average compared to goal">
+              <svg class="goal-ring-svg" viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--accent)" />
+                    <stop offset="100%" stop-color="var(--accent-2)" />
+                  </linearGradient>
+                </defs>
+                <circle class="goal-ring-track" cx="60" cy="60" r="48" />
+                <circle id="goalRingFill" class="goal-ring-fill" cx="60" cy="60" r="48" stroke-dasharray="301.59" stroke-dashoffset="301.59" />
+              </svg>
+              <div class="goal-ring-center">
+                <span id="goalRingPct" class="goal-ring-pct">—</span>
+                <span class="goal-ring-sub">of goal</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="hoursChartContainer" class="chart-section"></div>
+
+          <div id="gapControlBar" class="gap-control">
+            <span>Session estimate ends after a <strong id="gapMinutesLabel">5-minute</strong> gap between views (+30s last item).</span>
+            <label class="gap-slider-wrap">
+              <span>Gap</span>
+              <input id="gapSlider" type="range" min="1" max="30" step="1" value="5" />
+              <span id="gapValueNum" class="gap-num-pill">5 min</span>
+            </label>
+          </div>
+        </article>
+
+        <!-- ACTIVITY TOTALS -->
+        <section id="cardActivity" class="kpi-grid" aria-label="Activity totals">
+          <article class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Likes</span>
+              <span class="kpi-icon kpi-icon-likes" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </span>
+            </div>
+            <div id="statLikes" class="kpi-value no-data">No data</div>
+            <div id="statLikesMeta" class="kpi-meta"></div>
+          </article>
+
+          <article class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Comments</span>
+              <span class="kpi-icon kpi-icon-comments" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </span>
+            </div>
+            <div id="statComments" class="kpi-value no-data">No data</div>
+            <div id="statCommentsMeta" class="kpi-meta"></div>
+          </article>
+
+          <article class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Saved Posts</span>
+              <span class="kpi-icon kpi-icon-saves" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </span>
+            </div>
+            <div id="statSaves" class="kpi-value no-data">No data</div>
+            <div id="statSavesMeta" class="kpi-meta"></div>
+          </article>
+
+          <article class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Posts &amp; Videos Viewed</span>
+              <span class="kpi-icon kpi-icon-views" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+            </div>
+            <div id="statViews" class="kpi-value no-data">No data</div>
+            <div id="statViewsMeta" class="kpi-meta"></div>
+          </article>
+        </section>
+
+        <!-- HABIT INSIGHTS: BUSIEST HOUR & BUSIEST WEEKDAY -->
+        <section class="two-col">
+          <article id="cardBusiestHour" class="card">
+            <div class="card-header">
+              <div>
+                <span class="micro-label">PEAK CLOCK</span>
+                <h3 class="card-title">Busiest Hour</h3>
+              </div>
+              <span class="card-subtitle">Local time</span>
+            </div>
+            <div id="busiestHourValue" class="insight-value no-data">No data</div>
+            <div id="busiestHourChart"></div>
+          </article>
+
+          <article id="cardBusiestWeekday" class="card">
+            <div class="card-header">
+              <div>
+                <span class="micro-label">WEEKLY RHYTHM</span>
+                <h3 class="card-title">Busiest Weekday</h3>
+              </div>
+              <span class="card-subtitle">Activity share</span>
+            </div>
+            <div id="busiestWeekdayValue" class="insight-value no-data">No data</div>
+            <div id="busiestWeekdayChart"></div>
+          </article>
+        </section>
+
+        <!-- STREAK & TOP ACCOUNTS -->
+        <section class="two-col">
+          <article id="cardStreak" class="card streak-card">
+            <div class="card-header">
+              <div>
+                <span class="micro-label">CONSISTENCY</span>
+                <h3 class="card-title">Longest Streak</h3>
+              </div>
+            </div>
+            <div id="streakValue" class="insight-value streak-big no-data">No data</div>
+            <p id="streakMeta" class="card-subtitle"></p>
+            <div id="streakDots" class="streak-dots" aria-label="Recent daily activity strip"></div>
+          </article>
+
+          <article id="cardTopAccounts" class="card">
+            <div class="card-header">
+              <div>
+                <span class="micro-label">PRIVATE RANKING</span>
+                <h3 class="card-title">Most-Liked Accounts</h3>
+              </div>
+              <span class="badge badge-neutral">Not on receipt</span>
+            </div>
+            <div id="topAccountsList" class="account-list"></div>
+          </article>
+        </section>
+
+        <!-- SCREEN TIME / DIGITAL WELLBEING INPUT -->
+        <article id="cardScreenTime" class="card">
+          <div class="card-header">
+            <div>
+              <span class="micro-label">EXACT TIME OVERRIDE</span>
+              <h3 class="card-title">Daily Screen Time / Digital Wellbeing</h3>
+              <p class="card-subtitle">Type your real daily Instagram time from iOS Screen Time or Android Digital Wellbeing.</p>
+            </div>
+            <div class="header-btn-group">
+              <button id="btnImportCsv" class="btn btn-sm" type="button">Import CSV</button>
+              <button id="btnExportCsv" class="btn btn-sm" type="button">Export CSV</button>
+              <button id="btnSampleSt" class="btn btn-sm btn-ghost" type="button">Add sample days</button>
+              <button id="btnClearSt" class="btn btn-sm btn-ghost" type="button">Clear</button>
+            </div>
+          </div>
+
+          <form id="stForm" class="st-form">
+            <label class="field">
+              <span>Date</span>
+              <input id="stDate" type="date" required />
+            </label>
+            <label class="field">
+              <span>Hours</span>
+              <input id="stHours" type="number" min="0" max="24" step="1" value="1" style="width:82px;" />
+            </label>
+            <label class="field">
+              <span>Minutes</span>
+              <input id="stMinutes" type="number" min="0" max="59" step="1" value="15" style="width:82px;" />
+            </label>
+            <button class="btn btn-primary" type="submit">Save Day</button>
+          </form>
+
+          <div id="stList" class="st-list"></div>
+        </article>
+
+        <!-- DATA IMPORT REPORT -->
+        <article id="cardReport" class="card">
+          <div class="card-header">
+            <div>
+              <span class="micro-label">FILE DIAGNOSTICS</span>
+              <h3 class="card-title">Data Import Report</h3>
+              <p class="card-subtitle" id="reportSummary">Shows which Instagram files were found and which were missing.</p>
+            </div>
+          </div>
+          <div class="report-grid">
+            <div>
+              <strong class="report-heading-found">Found in export</strong>
+              <ul id="reportFoundList" class="report-list"></ul>
+            </div>
+            <div>
+              <strong class="report-heading-missing">Not found / skipped</strong>
+              <ul id="reportMissingList" class="report-list"></ul>
+            </div>
+          </div>
+          <div id="reportWarnings" class="card-subtitle" style="margin-top:12px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      ReelityCheck runs 100% locally in your browser · Zero servers · Zero tracking.
+    </p>
+  </main>
+
+  <!-- Floating Chart Tooltip -->
+  <div id="chartTooltip" class="chart-tooltip hidden" role="tooltip"></div>
+
+  <!-- CUSTOMIZE MODAL -->
+  <div id="customizeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customizeTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="customizeTitle">Customize ReelityCheck</h3>
+        <button id="btnCloseCustomize" class="btn btn-sm btn-ghost" type="button">Close</button>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Appearance</span>
+        <div class="theme-picker">
+          <button id="btnThemeLight" class="btn btn-sm" type="button">Light Mode</button>
+          <button id="btnThemeDark" class="btn btn-sm" type="button">Dark Mode</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Accent Theme</span>
+        <div class="swatches" id="accentSwatches">
+          <button class="swatch" data-color="#e1306c" style="background:linear-gradient(135deg,#e1306c,#ff7a45);" title="Instagram Sunset" type="button"></button>
+          <button class="swatch" data-color="#6366f1" style="background:linear-gradient(135deg,#6366f1,#38bdf8);" title="Electric Indigo" type="button"></button>
+          <button class="swatch" data-color="#10b981" style="background:linear-gradient(135deg,#10b981,#06b6d4);" title="Mint Wave" type="button"></button>
+          <button class="swatch" data-color="#f59e0b" style="background:linear-gradient(135deg,#f59e0b,#ef4444);" title="Amber Glow" type="button"></button>
+          <button class="swatch" data-color="#0ea5e9" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);" title="Ocean Sky" type="button"></button>
+          <button class="swatch" data-color="#8b5cf6" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);" title="Neon Violet" type="button"></button>
+          <label class="custom-color-label">
+            Custom <input id="customAccentInput" type="color" value="#e1306c" />
+          </label>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label" for="goalInput">Daily Time Goal (hours/day)</label>
+        <input id="goalInput" type="number" min="0.1" max="12" step="0.1" value="1.0" class="goal-input" />
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Visible Dashboard Cards</span>
+        <div class="toggle-list" id="cardToggleList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECEIPT MODAL -->
+  <div id="receiptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="receiptTitle">Share My Receipt</h3>
+        <button id="btnCloseReceipt" class="btn btn-sm btn-ghost" type="button">Close</button>
+      </div>
+      <p class="card-subtitle" style="margin-bottom:12px;">
+        Totals only — zero usernames, zero account names, and zero comment text.
+      </p>
+      <div class="receipt-preview-wrap">
+        <canvas id="receiptCanvas"></canvas>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="btnDownloadReceipt" class="btn btn-primary" type="button">Download PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE MODAL -->
+  <div id="guideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="guideTitle">How to Get Your Instagram Export</h3>
+        <button id="btnCloseGuide" class="btn btn-sm btn-ghost" type="button">Close</button>
+      </div>
+      <ol style="padding-left:20px; display:grid; gap:10px; font-size:14px;">
+        <li>Open Instagram → <strong>Settings</strong> → <strong>Meta Account</strong> → <strong>Info and permissions</strong> → <strong>Select data</strong>.</li>
+        <li>Select <strong>Export your information</strong> (or <em>Download your information</em>) → <strong>Download to device</strong> → choose your Instagram account.</li>
+        <li>Set <strong>Format</strong> to <strong>JSON</strong> (very important — HTML exports cannot be parsed).</li>
+        <li>Choose your date range (e.g., Last year or All time) and request the download.</li>
+        <li>When Meta emails you, download the <code>.zip</code> file and drag &amp; drop it into ReelityCheck.</li>
+      </ol>
+      <p class="card-subtitle" style="margin-top:12px;">
+        Tip: Your ZIP is read completely inside your browser. Never upload your export ZIP to GitHub or any website.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/zip-reader.js"></script>
+  <script src="js/ig-parser.js"></script>
+  <script src="js/screentime.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/receipt.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
