@@ -1,5 +1,7 @@
 # ReelityCheck
 
+> **Live App:** https://v3cotr.github.io/ReelityCheck/ *(runs 100% in your browser — try it with one click using Demo Data!)*
+
 A simple, **100% private** web app that turns your official Instagram data export (and optional phone Screen Time) into a clean, easy-to-read dashboard of your Instagram habits.
 
 Everything runs locally inside your web browser. There is **no server, no login, no tracking, no scraping, and no Instagram API** — your data never leaves your device.
