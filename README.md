@@ -23,11 +23,11 @@ Everything runs locally inside your web browser. There is **no server, no login,
 
 ## Screenshots
 
-> Add your own screenshots here (using Demo Data so you never share personal info!).
+*All screenshots below use built-in Demo Data (zero personal info).*
 
-| Onboarding & Guide | Dashboard (Light / Dark) | Shareable Receipt |
+| Onboarding & Export Guide | Habit Dashboard (Demo Data) | Privacy-Safe Shareable Receipt |
 | --- | --- | --- |
-| *(Add `docs/screenshot-onboarding.png`)* | *(Add `docs/screenshot-dashboard.png`)* | *(Add `docs/screenshot-receipt.png`)* |
+| ![ReelityCheck Onboarding](docs/screenshot-onboarding.png) | ![ReelityCheck Dashboard](docs/screenshot-dashboard.png) | ![ReelityCheck Receipt](docs/screenshot-receipt.png) |
 
 ---
 
